@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: jws
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-db}
+      POSTGRES_DB: jiaowosai
+    volumes:
+      - jwsdb:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U jws -d jiaowosai"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://jws:${POSTGRES_PASSWORD:-local-dev-db}@postgres:5432/jiaowosai
+      APP_SECRET: ${APP_SECRET:-local-compose-demo-only-change-before-deployment}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.deepseek.com}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-deepseek-flash}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      VISION_BASE_URL: ${VISION_BASE_URL:-}
+      VISION_API_KEY: ${VISION_API_KEY:-}
+      VISION_MODEL: ${VISION_MODEL:-}
+      CIMIDATA_APP_ID: ${CIMIDATA_APP_ID:-}
+      CIMIDATA_APP_SECRET: ${CIMIDATA_APP_SECRET:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:5174:80"
+    restart: unless-stopped
+volumes:
+  jwsdb:

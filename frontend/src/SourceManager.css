@@ -1,0 +1,112 @@
+.source-manager {
+  --sm-secondary: color-mix(in srgb, var(--muted) 70%, var(--text));
+  --sm-green: #137654;
+  --sm-amber: #94520d;
+  --sm-error: #b73949;
+  container-type: inline-size;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.dark .source-manager {
+  --sm-green: #6cdeb5;
+  --sm-amber: #ffc277;
+  --sm-error: #ff9eaa;
+}
+.sm-header, .sm-header > span, .sm-controls, .sm-account, .sm-toggle, .sm-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sm-header { justify-content: space-between; flex-wrap: wrap; margin-bottom: 15px; }
+.source-manager .sm-header h2 { margin: 0; font-size: 17px; }
+.sm-header > span { font-size: 12px; font-weight: 600; gap: 5px; }
+.source-manager .sm-success { color: var(--sm-green); }
+.source-manager .sm-failed { color: var(--sm-error); }
+.source-manager .sm-partial { color: var(--sm-amber); }
+.sm-pending, .sm-running { color: var(--primary); }
+.sm-notice {
+  color: var(--sm-amber);
+  background: color-mix(in srgb, var(--sm-amber) 8%, transparent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.sm-fields {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  gap: 14px;
+}
+.sm-fields label { margin: 0; min-width: 0; gap: 6px; }
+.sm-fields input, .sm-fields select, .sm-fields .btn { height: 42px; }
+.sm-form .checkbox { cursor: pointer; width: fit-content; }
+.sm-form .checkbox input { margin: 0; }
+.sm-form p { margin-bottom: 12px; font-size: 13px; }
+.sm-hint {
+  color: var(--sm-secondary);
+  background: var(--bg);
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  align-items: flex-start;
+}
+.sm-hint svg { margin-top: 2px; }
+.sm-list { margin-top: 26px; }
+.source-manager .sm-list h3 { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.sm-list h3 span { color: var(--sm-secondary); margin-left: 4px; font-size: 13px; font-weight: 500; }
+.sm-empty { padding: 20px 0; color: var(--sm-secondary); text-align: center; font-size: 13px; }
+.sm-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 16px 0;
+}
+.sm-row + .sm-row { border-top: 1px solid var(--line); }
+.sm-account { gap: 12px; }
+.sm-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: var(--primary);
+  background: var(--primary-light);
+}
+.sm-icon.sm-chat { color: var(--sm-green); background: color-mix(in srgb, var(--sm-green) 10%, transparent); }
+.sm-account > div { min-width: 0; }
+.sm-account p, .sm-history, .sm-toggle { font-size: 12px; color: var(--sm-secondary); }
+.sm-account p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-job > div { display: flex; gap: 2px 8px; flex-wrap: wrap; }
+.sm-job time { font-variant-numeric: tabular-nums; }
+.sm-controls { justify-content: space-between; gap: 18px; }
+.sm-toggle { min-width: 90px; min-height: 36px; padding: 0; background: transparent; }
+.sm-toggle > span {
+  width: 32px;
+  display: block;
+  height: 19px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--muted);
+}
+.sm-toggle > span::after { content: ''; display: block; width: 13px; height: 13px; border-radius: 50%; background: white; }
+.sm-toggle[aria-checked="true"] > span { background: var(--primary); }
+.sm-toggle[aria-checked="true"] > span::after { transform: translateX(13px); }
+@keyframes sm-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .sm-spin { animation: sm-spin 1s linear infinite; }
+  .sm-toggle > span::after { transition: transform .16s; }
+}
+@container (max-width: 760px) {
+  .sm-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sm-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; }
+  .sm-history { grid-column: 1 / -1; grid-row: 2; margin-left: 50px; }
+}
+@container (max-width: 510px) {
+  .sm-fields, .sm-row { grid-template-columns: minmax(0, 1fr); }
+  .sm-history { margin: 0; }
+  .sm-controls { gap: 8px; flex-wrap: wrap; }
+  .sm-controls .btn { min-height: 38px; }
+  .sm-controls .sm-toggle { min-height: 40px; }
+}
